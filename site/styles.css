@@ -3,6 +3,7 @@
   --entrance: 560ms;
   --stagger: 85ms;
   --steam-cycle: 4.8s;
+  --bloom-cycle: 54s;
   --ease-out: cubic-bezier(0.22, 0.75, 0.3, 1);
   --cream: #f5eddf;
   --paper: #fffaf1;
@@ -31,12 +32,41 @@ a:focus-visible {
 }
 
 body {
+  isolation: isolate;
   margin: 0;
   background: var(--cream);
   color: var(--coffee);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
+}
+
+.bloom {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: clamp(20rem, 46vw, 52rem);
+  aspect-ratio: 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.9;
+  opacity: 0.2;
+  background: radial-gradient(closest-side, color-mix(in srgb, currentColor 25%, transparent), transparent 94%);
+}
+
+.bloom-left {
+  top: 52%;
+  left: 0;
+  translate: -61% -50%;
+  color: var(--clay);
+}
+
+.bloom-right {
+  top: 14%;
+  right: 0;
+  translate: 59% -50%;
+  color: var(--green);
+  opacity: 0.13;
 }
 
 a {
@@ -850,6 +880,12 @@ footer p:last-child {
   }
 }
 
+@keyframes bloom-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 @keyframes drift {
   0% {
     opacity: 0;
@@ -870,6 +906,15 @@ footer p:last-child {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .bloom {
+    animation: bloom-turn var(--bloom-cycle) linear infinite;
+  }
+
+  .bloom-right {
+    animation-direction: reverse;
+    animation-duration: calc(var(--bloom-cycle) * 1.4);
   }
 
   .steam {
